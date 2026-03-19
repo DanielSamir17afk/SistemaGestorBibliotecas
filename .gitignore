@@ -1,0 +1,40 @@
+# --- JAVA / SPRING BOOT ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.marshal
+*.iml
+.idea/
+.mvn/
+.settings/
+.classpath
+.project
+
+# --- REACT / NODE ---
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- ARCHIVOS DE SISTEMA / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+
+# --- ESPECÍFICO DE TU CARPETA (BASURA/TEMPORALES) ---
+# Ignoramos la carpeta que te da error de "en uso"
+bibliotecasenanuevo/
+# Ignoramos archivos pesados que mencionaste o se ven en capturas
+*.mkv
+*.rar
+*.zip
+*.docx
+*.pdf
+login-postman/

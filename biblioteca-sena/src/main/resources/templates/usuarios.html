@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link type="text/css" rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+        media="screen,projection" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Usuarios (Clientes)</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+
+            <div class="col s12 m4">
+                <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+
+                    <input type="hidden" th:field="*{id}" />
+
+                    <h5 th:text="*{id != null} ? 'Editar Usuario ID: ' + *{id} : 'Agregar Nuevo Usuario'"></h5>
+
+                    <div class="input-field">
+                        <input id="nombre" type="text" th:field="*{nombre}" required>
+                        <label for="nombre" th:class="*{id != null ? 'active' : ''}">Nombre</label>
+                    </div>
+
+                    <div class="input-field">
+                        <input id="telefono" type="text" th:field="*{telefono}">
+                        <label for="telefono" th:class="*{id != null ? 'active' : ''}">Teléfono</label>
+                    </div>
+
+                    <div class="input-field">
+                        <input id="direccion" type="text" th:field="*{direccion}">
+                        <label for="direccion" th:class="*{id != null ? 'active' : ''}">Dirección</label>
+                    </div>
+
+                    <div class="input-field">
+                        <input id="email" type="email" th:field="*{email}">
+                        <label for="email" th:class="*{id != null ? 'active' : ''}">Email</label>
+                    </div>
+
+                    <div th:if="*{id != null}" class="input-field">
+                        <input id="fechaRegistro" type="text" th:field="*{fechaRegistro}"
+                            th:value="${#dates.format(usuario.fechaRegistro, 'yyyy-MM-dd')}" readonly>
+                        <label for="fechaRegistro" class="active">Fecha de Registro (YYYY-MM-DD)</label>
+                    </div>
+                    <button type="submit" class="btn waves-effect waves-light teal lighten-1">
+                        <i class="material-icons left">save</i>
+                        <span th:text="*{id != null} ? 'Guardar Cambios' : 'Agregar'"></span>
+                    </button>
+                    <a th:href="@{/usuarios}" class="btn waves-effect waves-light grey lighten-1">
+                        <i class="material-icons left">clear</i>
+                        Cancelar
+                    </a>
+                </form>
+            </div>
+
+            <div class="col s12 m8">
+                <div class="table-container">
+                    <table class="highlight centered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Dirección</th>
+                                <th>Email</th>
+                                <th>Fecha de registro</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="usuarioActual : ${listaUsuarios}">
+                                <td th:text="${usuarioActual.id}"></td>
+                                <td th:text="${usuarioActual.nombre}"></td>
+                                <td th:text="${usuarioActual.telefono}"></td>
+                                <td th:text="${usuarioActual.direccion}"></td>
+                                <td th:text="${usuarioActual.email}"></td>
+                                <td
+                                    th:text="${usuarioActual.fechaRegistro != null ? #dates.format(usuarioActual.fechaRegistro, 'dd-MM-yyyy') : 'N/A'}">
+                                </td>
+
+                                <td>
+                                    <a th:href="@{/usuarios(id=${usuarioActual.id})}"
+                                        class="btn-floating waves-effect waves-light blue">
+                                        <i class="material-icons">edit</i>
+                                    </a>
+                                    <a th:href="@{/usuarios/eliminar/{id}(id=${usuarioActual.id})}"
+                                        class="btn-floating waves-effect waves-light red" th:onclick="
+                                        'return confirm(\'¿Está seguro de que desea eliminar a ' + 
+                                        [[${usuarioActual.nombre}]] + 
+                                        '?\')'
+                                        ">
+                                        <i class="material-icons">delete</i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(listaUsuarios)}">
+                                <td colspan="7">No hay usuarios registrados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/seleccion.jsp}" class="btn-large teal custom-btn exit-btn">
+        <i class="material-icons left">logout</i>Salir
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script th:src="@{/js/scripts.js}"></script>
+</body>
+
+</html>
